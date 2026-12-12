@@ -12,18 +12,52 @@ Do not allow the count to be negative
 """
 
 from adafruit_circuitplayground.express import cpx
+cpx.pixels.brightness = 0.1
 
-# Setup code goes here
-# - Import libraries
-# - Set NeoPixel brightness
-# - Initialize variables
-# - Define functions
-# - And so on
+count = 0
+
+previous_a = False
+previous_b = False
 
 while True:
-    # Looping code goes here
-    # - Checking for inputs
-    # - Processing data
-    # - Updating outputs
-    # - And so on
-    pass
+    if cpx.button_a and not previous_a:
+        count = count + 1
+
+    if cpx.button_b and not previous_b:
+        if count > 0:
+            count = count - 1
+
+    previous_a = cpx.button_a
+    previous_b = cpx.button_b
+
+
+    cpx.pixels.fill((0, 0, 0))
+    ones = count % 10
+    tens = (count // 10) % 10
+    hundreds = (count // 100) % 10
+
+    if ones > 0 and tens > 0 and hundreds > 0:
+        color = (255, 255, 255)
+
+    elif ones > 0 and tens > 0:
+        color = (255, 128, 0)
+
+    elif tens > 0 and hundreds > 0:
+        color = (128, 0, 255)
+
+    elif ones > 0 and hundreds > 0:
+        color = (0, 255, 0)
+
+    elif ones > 0:
+        color = (255, 255, 0)
+
+    elif tens > 0:
+        color = (255, 0, 0)
+
+    elif hundreds > 0:
+        color = (0, 0, 255)
+
+    else:
+        color = (0, 0, 0)
+
+    cpx.pixels[0] = color

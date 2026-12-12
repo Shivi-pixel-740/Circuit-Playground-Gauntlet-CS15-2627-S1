@@ -9,18 +9,57 @@ Create a reaction game that can be played with 2 players. One player will be "Re
 """
 
 from adafruit_circuitplayground.express import cpx
+import time
+import random
+cpx.pixels.brightness = 0.1
 
-# Setup code goes here
-# - Import libraries
-# - Set NeoPixel brightness
-# - Initialize variables
-# - Define functions
-# - And so on
+def show_start():
+    for i in range(5):
+        cpx.pixels[i] = (255, 0, 0)
+
+    for i in range(5, 10):
+        cpx.pixels[i] = (0, 0, 255)
 
 while True:
-    # Looping code goes here
-    # - Checking for inputs
-    # - Processing data
-    # - Updating outputs
-    # - And so on
-    pass
+    show_start()
+
+    wait_time = random.uniform(2, 5)
+    start_time = time.monotonic()
+
+    early_press = False
+
+    winner = None
+
+    while time.monotonic() - start_time < wait_time:
+        if cpx.button_a:
+            winner = "Blue"
+            early_press = True
+            break
+
+        if cpx.button_b:
+            winner = "Red"
+            early_press = True
+            break
+
+
+    if not early_press:
+        cpx.pixels.fill((255, 255, 255))
+        signal_time = time.monotonic()
+
+        while winner is None:
+            if cpx.button_a:
+                winner = "Red"
+
+            elif cpx.button_b:
+                winner = "Blue"
+
+    if winner == "Red":
+        cpx.pixels.fill((255, 0, 0))
+        cpx.play_tone(440, 0.5)
+
+    elif winner == "Blue":
+        cpx.pixels.fill((0, 0, 255))
+        cpx.play_tone(660, 0.5)
+
+        while cpx.button_a or cpx.button_b:
+            pass

@@ -6,17 +6,34 @@ Program a spinning rainbow on the NeoPixels. Each NeoPixel should start as a dif
 
 from adafruit_circuitplayground.express import cpx
 
-# Setup code goes here
-# - Import libraries
-# - Set NeoPixel brightness
-# - Initialize variables
-# - Define functions
-# - And so on
+cpx.pixels.brightness = 0.1
 
+colors = [
+    (255, 0, 0),
+    (255, 127, 0),
+    (255, 255, 0),
+    (0, 255, 0),
+    (0, 0, 255),
+    (75, 0, 130),
+    (148, 0, 211),
+    (255, 0, 255),
+    (0, 255, 255),
+    (255, 255, 255)
+]
+
+for i in range(10):
+    cpx.pixels[i] = colors[i]
+
+
+import time
 while True:
-    # Looping code goes here
-    # - Checking for inputs
-    # - Processing data
-    # - Updating outputs
-    # - And so on
-    pass
+    if cpx.switch:
+        colors = colors[-1:] + colors[:-1]
+    else:
+        colors = colors[1:] + colors[:1]
+
+    for i in range(10):
+        cpx.pixels[i] = colors[i]
+
+    time.sleep(0.25)
+    time.sleep(0.25)
